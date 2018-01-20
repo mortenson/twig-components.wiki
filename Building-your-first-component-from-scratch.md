@@ -66,6 +66,16 @@ customElements.define('my-component', MyComponent);
 
 This line registers the `MyComponent` class as what's responsible for the `my-component` tag. Once this is called, all existing and new instances of `my-component` in the DOM will by rendered by your component.
 
+## Styling your component
+
+All Twig Components use the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Shadow_DOM) by default, which means that the HTML output by your Twig template will not be affected by parent document styles. As a result of this, any style tags in your Twig template will be encapsulated, only applying to the rest of the Shadow Root. For example, this template will only style the `p` tag output by the template, and no document-level styling will ever change the color of the tag.
+
+```js
+  getTemplate() {
+    return '<style>p { color: red; }</style><p>{{ text | escape }}</p>';
+  }
+```
+
 ## Bundling your component
 
 Now that your component is written, you can bundle it with Webpack. Run this command:
