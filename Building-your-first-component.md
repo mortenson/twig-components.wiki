@@ -1,0 +1,1 @@
+This guide will take you through the creation of a basic Twig Component.
