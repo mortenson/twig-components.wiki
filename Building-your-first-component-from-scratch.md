@@ -1,4 +1,4 @@
-This guide will take you through the creation of a minimal Twig Component. If you have more advanced needs like SASS compilation, legacy browser support, and server side rendering, it's recommended that you use the [Twig Components Webpack generator](https://github.com/mortenson/generator-twig-components-webpack).
+This guide will take you through the creation of a minimal Twig Component.
 
 ## Getting started
 
@@ -19,7 +19,7 @@ Now you have an example project with `twig-components` installed as a dependency
 Let's make a new component inside of `components.js`. We'll start with minimal scaffolding:
 
 ```js
-import TwigBase from 'twig-components';
+import TwigBase from 'twig-components/twig-base';
 
 class MyComponent extends TwigBase {
   static get observedAttributes() {
@@ -37,7 +37,7 @@ customElements.define('my-component', MyComponent);
 From top to bottom, here's what each chunk of code does:
 
 ```js
-import TwigBase from 'twig-components';
+import TwigBase from 'twig-components/twig-base';
 
 class MyComponent extends TwigBase {
 ```
@@ -74,4 +74,20 @@ Now that your component is written, you can bundle it with Webpack. Run this com
 webpack components.js components.bundle.js
 ```
 
-This will bundle all of Twig.js and the base component into one file, `components.bundle.js`. If your site is using multiple Twig Components libraries, you should probably create a custom Webpack configuration that treats Twig.js as an external dependency. This keeps your bundled files small, and lets users control the version of Twig.js they're using with your components.
+This will bundle all of Twig.js and the base component into one file, `components.bundle.js`. If your site is using multiple Twig Component libraries, you should probably create a custom Webpack configuration that treats Twig.js as an external dependency. This keeps your bundled files small, and lets users control the version of Twig.js they're using with your components.
+
+## Using your component
+
+To use your component, just include `components.bundle.js` in any HTML page and start writing `my-component` tags. For example, let's put the following into your index.html file:
+
+```html
+<script src="./components.bundle.js"></script>
+
+<my-component text="Hello, World!"></my-component>
+```
+
+When opened in a modern browser (Chrome or Firefox nightly), you should see the text "Hello, World!" on your page. You're all done making a basic Twig Component! 🎉🍃
+
+This is great as an example, but if you have more advanced needs like SASS compilation, legacy browser support, and server side rendering, it's recommended that you use the [Twig Components Webpack generator](https://github.com/mortenson/generator-twig-components-webpack).
+
+I would also suggest reading through the [Mozilla Web Components documentation](https://developer.mozilla.org/en-US/docs/Web/Web_Components), to become more familiar with Web Component concepts.
